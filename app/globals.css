@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Theme Configuration ─────────────────────────────────────── */
+/* In v4, all theme tokens live here in @theme instead of tailwind.config.ts   */
+
+@theme {
+  /* Brand colour palette */
+  --color-brand:        #4089EA;
+  --color-brand-50:     #eef5fd;
+  --color-brand-100:    #dbeaf4;
+  --color-brand-200:    #b9d4f6;
+  --color-brand-300:    #8fbaf1;
+  --color-brand-400:    #4089EA;
+  --color-brand-500:    #2f74d6;
+  --color-brand-600:    #205cb4;
+  --color-brand-700:    #1b4a90;
+  --color-brand-800:    #163b73;
+  --color-brand-900:    #132f59;
+  --color-brand-950:    #0a1c3a;
+
+  /* Fixed palette */
+  --color-ink:          #0E142C;
+  --color-paper:        #DBEAF4;
+
+  /* Semantic, theme-aware tokens backed by CSS vars */
+  --color-bg:           rgb(var(--bg) / <alpha-value>);
+  --color-fg:           rgb(var(--fg) / <alpha-value>);
+  --color-muted:        rgb(var(--muted) / <alpha-value>);
+  --color-line:         var(--border);
+
+  /* Typography */
+  --font-heading:       var(--font-grifter), var(--font-poppins), system-ui, sans-serif;
+  --font-body:          var(--font-poppins), system-ui, sans-serif;
+
+  /* Type scale */
+  --text-display:       clamp(2.75rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1:            clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2:            clamp(1.85rem, 3.2vw, 2.75rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3:            clamp(1.35rem, 2vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+
+  --text-lead:          clamp(1.05rem, 1.4vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* Border radius */
+  --radius-glass:       20px;
+  --radius-chip:        12px;
+
+  /* Backdrop blur */
+  --blur-glass:         16px;
+
+  /* Box shadows */
+  --shadow-glass:       0 8px 32px rgba(0,0,0,0.12);
+  --shadow-glass-lg:    0 24px 64px rgba(14,20,44,0.28);
+  --shadow-brand-glow:  0 0 0 1px rgba(64,137,234,0.5), 0 12px 48px rgba(64,137,234,0.35);
+
+  /* Transitions */
+  --ease-smooth:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Animations */
+  --animate-float:      float 3s ease-in-out infinite;
+  --animate-drift:      drift 8s ease-in-out infinite;
+  --animate-marquee:    marquee 30s linear infinite;
+  --animate-scan-line:  scan-line 2.4s ease-in-out infinite;
+
+  /* Keyframes */
+  @keyframes float {
+    0%, 100% { transform: translateY(-10px); }
+    50%       { transform: translateY(10px); }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%       { transform: translate(30px, -20px) scale(1.08); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes scan-line {
+    0%   { transform: translateY(-100%); opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+  }
+}
+
+/* ─── Design Tokens (light / dark) ────────────────────────────────────────── */
+
+:root {
+  /* Light mode tokens (§2) */
+  --bg: 219 234 244;     /* #DBEAF4 */
+  --fg: 14 20 44;        /* #0E142C */
+  --muted: 64 80 120;
+  --border: rgba(64, 137, 234, 0.2);
+
+  /* Glass — light */
+  --glass-bg:     rgba(255, 255, 255, 0.45);
+  --glass-border: 1px solid rgba(64, 137, 234, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Tinted glass variants */
+  --glass-blue: rgba(64, 137, 234, 0.1);
+  --glass-red:  rgba(234, 64, 64, 0.08);
+}
+
+.dark {
+  /* Dark mode tokens (§2) */
+  --bg: 14 20 44;        /* #0E142C */
+  --fg: 240 246 255;     /* #F0F6FF */
+  --muted: 160 178 214;
+  --border: rgba(64, 137, 234, 0.2);
+
+  /* Glass — dark */
+  --glass-bg:     rgba(255, 255, 255, 0.08);
+  --glass-border: 1px solid rgba(64, 137, 234, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  --glass-blue: rgba(64, 137, 234, 0.16);
+  --glass-red:  rgba(234, 64, 64, 0.14);
+}
+
+/* ─── Base Layer ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(64, 137, 234, 0.3);
+  }
+
+  /* Accessible focus rings on every interactive element (§3) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #4089ea;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* ─── Component Layer ──────────────────────────────────────────────────────── */
+
+@layer components {
+  /* Glassmorphism base — applied to every card, panel, modal, nav-on-scroll (§2) */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+  }
+
+  .glass-blue {
+    background: var(--glass-blue);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(64, 137, 234, 0.3);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+  }
+
+  .glass-red {
+    background: var(--glass-red);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(234, 64, 64, 0.25);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, #4089ea 0%, #8fbaf1 60%, #4089ea 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+/* ─── Utilities Layer ──────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Hide scrollbars on horizontal showcase / marquee tracks */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ─── Reduced Motion ───────────────────────────────────────────────────────── */
+
+/* Respect prefers-reduced-motion globally (§3) — kill continuous + transform motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

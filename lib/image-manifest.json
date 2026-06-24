@@ -1,0 +1,62 @@
+{
+  "hero-restaurant": {
+    "path": "/images/hero-restaurant.jpg",
+    "alt": "A sophisticated restaurant interior with elegant table setting and ambient candlelight, creating a cozy atmosphere.",
+    "credit": "Pexels / Chan Walrus"
+  },
+  "old-way-chaos": {
+    "path": "/images/old-way-chaos.jpg",
+    "alt": "Waiter in a stylish cafe presenting a menu labeled 'Food' to customers around a table with a gift.",
+    "credit": "Pexels / RDNE Stock project"
+  },
+  "new-way-calm": {
+    "path": "/images/new-way-calm.jpg",
+    "alt": "A person using a smartphone to browse an online food menu indoors.",
+    "credit": "Pexels / Polina Zimmerman"
+  },
+  "about-dubai-skyline": {
+    "path": "/images/about-dubai-skyline.jpg",
+    "alt": "Stunning night view of Dubai Marina with illuminated skyscrapers and reflections on the water.",
+    "credit": "Pexels / AJ  Ahamad"
+  },
+  "feature-qr-scan": {
+    "path": "/images/feature-qr-scan.jpg",
+    "alt": "A delectable blend of Middle Eastern dishes featuring hummus and crepes on a rustic table.",
+    "credit": "Pexels / Ali Dashti"
+  },
+  "testimonial-owner-1": {
+    "path": "/images/testimonial-owner-1.jpg",
+    "alt": "Elderly waiter serving tea in a traditional café with arched ceilings",
+    "credit": "Pexels / M e r v e"
+  },
+  "testimonial-owner-2": {
+    "path": "/images/testimonial-owner-2.jpg",
+    "alt": "Smiling young female barista in casual outfit and apron standing in light cafeteria and demonstrating small sign with word open",
+    "credit": "Pexels / Tim Douglas"
+  },
+  "testimonial-owner-3": {
+    "path": "/images/testimonial-owner-3.jpg",
+    "alt": "Close-up portrait of a man with mustache in an Ankara cafe, Turkey, evening ambiance.",
+    "credit": "Pexels / Gökberk Keskinkılıç"
+  },
+  "dish-burrata": {
+    "path": "/images/dish-burrata.jpg",
+    "alt": "Delicious burrata salad with fresh basil, tomatoes, radishes, and avocado on a rustic wooden table.",
+    "credit": "Pexels / Thomas Svensson"
+  },
+  "dish-lamb-kofta": {
+    "path": "/images/dish-lamb-kofta.jpg",
+    "alt": "A delicious plate of Middle Eastern kofta kebabs with fresh vegetables and fries.",
+    "credit": "Pexels / J KREATOR"
+  },
+  "team-headshot-1": {
+    "path": "/images/team-headshot-1.jpg",
+    "alt": "Confident man wearing a blue suit and eyeglasses sits at a desk with a serious expression.",
+    "credit": "Pexels / Sadman Chowdhury"
+  },
+  "team-headshot-2": {
+    "path": "/images/team-headshot-2.jpg",
+    "alt": "Portrait of a smiling woman wearing a stylish hijab in an office setting.",
+    "credit": "Pexels / Cedric Fauntleroy"
+  }
+}
